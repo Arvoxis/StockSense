@@ -6,3 +6,6 @@ uploads/
 
 # graphify knowledge-graph output (regenerate with /graphify . --update)
 graphify-out/
+
+# Local Claude Code settings
+.claude/settings.local.json

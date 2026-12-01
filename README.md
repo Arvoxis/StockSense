@@ -5,10 +5,10 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![Node.js](https://img.shields.io/badge/Node.js-Express-339933?style=for-the-badge&logo=node.js&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
-![Claude AI](https://img.shields.io/badge/Claude_AI-Anthropic-CC785C?style=for-the-badge)
+![Groq](https://img.shields.io/badge/Groq-Llama_3.3_70B-F55036?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
-**An AI-powered stock dashboard that gives you real-time prices, interactive charts, and Claude AI buy/sell/hold calls — all in one place.**
+**An AI-powered stock dashboard that gives you real-time prices, interactive charts, and AI buy/sell/hold calls — all in one place.**
 
 > Stop juggling tabs. StockSense fuses technicals, news, and sentiment into one clean interface.
 
@@ -19,7 +19,7 @@
 ## ✨ Features
 
 - 📊 **Real-time stock prices** via Finnhub API
-- 🤖 **Claude AI analysis** — get buy/sell/hold recommendations with reasoning
+- 🤖 **AI analysis** (Llama 3.3 70B on Groq) — get buy/sell/hold recommendations with reasoning
 - 💬 **"Why Is It Moving?"** — one-click AI explainer for any price movement
 - 📰 **News + Sentiment fusion** — market and company news aggregated in real time
 - 📉 **Technical indicators** — EMA, Bollinger Bands, RSI, MACD
@@ -36,9 +36,9 @@
 | Backend | Node.js, Express |
 | Database | MongoDB (Atlas) |
 | Auth | JWT (access + refresh tokens) |
-| AI | Anthropic Claude API |
-| Market Data | Finnhub (primary), Alpha Vantage (charts fallback) |
-| News | NewsAPI |
+| AI | Groq (Llama 3.3 70B) |
+| Market Data | Finnhub (primary), Yahoo Finance, Alpha Vantage (fallback) |
+| News | Finnhub company and market news |
 
 ---
 
@@ -47,7 +47,7 @@
 ### Prerequisites
 - Node.js 18+
 - MongoDB Atlas account (free tier works)
-- API keys: Anthropic, Finnhub, Alpha Vantage, NewsAPI
+- API keys: Groq, Finnhub, Alpha Vantage (all have free tiers)
 
 ### Installation
 
@@ -72,10 +72,10 @@ cp .env.example .env
 | `MONGO_URI` | MongoDB connection string |
 | `JWT_SECRET` | Secret for access tokens (15 min expiry) |
 | `JWT_REFRESH_SECRET` | Secret for refresh tokens (7 day expiry) |
-| `ANTHROPIC_API_KEY` | Claude API key |
+| `GROQ_API_KEY` | Groq API key for the AI endpoints |
 | `FINNHUB_API_KEY` | Finnhub — primary market data source |
-| `ALPHA_VANTAGE_KEY` | Alpha Vantage — chart data fallback |
-| `NEWS_API_KEY` | NewsAPI — optional secondary news source |
+| `ALPHA_VANTAGE_API_KEY` | Alpha Vantage — chart data fallback |
+| `CORS_ORIGIN` | Allowed frontend origin (production) |
 
 ### Run
 
@@ -112,7 +112,7 @@ npm start
 ### AI Endpoints
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/api/ai/analyze` | Claude buy/sell/hold analysis |
+| POST | `/api/ai/analyze` | AI buy/sell/hold analysis |
 | GET | `/api/ai/whymoving/:ticker` | Explain why a stock is moving |
 | POST | `/api/ai/sentiment` | Sentiment scoring |
 | GET | `/api/ai/screener-picks` | Top 3 AI stock picks |
@@ -182,5 +182,5 @@ MIT License — see [LICENSE](LICENSE) for details.
 ---
 
 <div align="center">
-Built with ☕ and Claude AI by <a href="https://github.com/Arvoxis">Arvoxis</a>
+Built with ☕ by <a href="https://github.com/Arvoxis">Arvoxis</a>
 </div>
